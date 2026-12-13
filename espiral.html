@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>El Árbol de la Conciencia</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#23474b,#09191f 70%);
+color:#edc4ae;
+font-family:Georgia,serif;
+text-align:center;
+min-height:100vh;
+padding:18px;
+}
+main{max-width:900px;margin:auto}
+h1{font-size:32px;font-weight:normal}
+h2{font-size:22px;font-weight:normal}
+.panel{
+border:1px solid #b98270;
+border-radius:16px;
+padding:18px;
+margin:20px 0;
+background:#10282e;
+box-shadow:0 0 20px #0005;
+}
+button,select,input{
+font-size:16px;
+padding:12px;
+border-radius:8px;
+border:1px solid #c38d77;
+margin:6px;
+max-width:100%;
+}
+button{
+background:linear-gradient(135deg,#f3c9b4,#ae7563);
+color:#291b19;
+cursor:pointer;
+font-weight:bold;
+}
+select,input{
+background:#091e25;
+color:#edc4ae;
+}
+input{width:95%}
+.ruedas{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:24px;
+}
+.rueda{
+width:250px;
+max-width:100%;
+margin:auto;
+position:relative;
+}
+canvas{
+width:100%;
+border-radius:50%;
+border:5px double #dda68c;
+box-shadow:0 0 18px #c38d7744;
+}
+.flecha{
+position:absolute;
+top:-8px;
+left:calc(50% - 12px);
+color:#ffe0b9;
+font-size:30px;
+z-index:2;
+}
+.resultado{
+min-height:45px;
+font-size:20px;
+color:#ffe1bc;
+padding:10px;
+}
+.carta{
+max-width:310px;
+min-height:340px;
+margin:20px auto;
+border:5px double #d6a18b;
+border-radius:18px;
+padding:22px;
+background:radial-gradient(ellipse,#34444b,#17232d);
+}
+.simbolo{font-size:85px;margin:25px 0}
+a{color:#e9b69b}
+small{line-height:1.6}
+svg{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← Regresar</a>
+<h1>El Árbol de la Conciencia</h1>
+<p>El azar plantea. Los símbolos inspiran. Tú decides.</p>
+
+<section class="panel">
+<h2>El Árbol de la Vida</h2>
+<svg viewBox="0 0 300 380" width="300">
+<g stroke="#b98270" stroke-width="2" fill="none">
+<path d="M150 30L55 90L55 190L150 240L245 190L245 90L150 30L150 340M55 90L245 90M55 190L245 190M55 90L150 240L245 90M55 190L55 285L150 340L245 285L245 190M55 285L245 285M55 285L150 240L245 285"/>
+</g>
+<g id="nodos"></g>
+</svg>
+<p id="sefira">Pulsa una esfera para explorar su significado.</p>
+</section>
+
+<section class="panel">
+<h2>Tu consulta</h2>
+<input id="pregunta" placeholder="Escribe tu pregunta, si lo deseas">
+<p>Elige un área o deja que decida el dado.</p>
+<select id="area">
+<option>Amor y relaciones</option>
+<option>Familia y entorno</option>
+<option>Trabajo y economía</option>
+<option>Cuerpo y bienestar</option>
+<option>Creatividad y proyectos</option>
+<option>Identidad y propósito</option>
+</select>
+<button onclick="dado('area','d1')">🎲 <span id="d1">Área</span></button>
+<p>¿Qué quieres explorar?</p>
+<select id="enfoque">
+<option>¿Qué está sucediendo?</option>
+<option>¿Qué tengo a mi favor?</option>
+<option>¿Qué me está limitando?</option>
+<option>¿Qué no estoy viendo?</option>
+<option>¿Qué puedo hacer?</option>
+<option>¿Qué posibilidades puedo explorar?</option>
+</select>
+<button onclick="dado('enfoque','d2')">🎲 <span id="d2">Consulta</span></button>
+</section>
+
+<section class="panel">
+<h2>Las ruedas del azar</h2>
+<div class="ruedas">
+<div>
+<h2>Oráculo</h2>
+<div class="rueda">
+<span class="flecha">▼</span>
+<canvas id="oraculo" width="500" height="500"></canvas>
+</div>
+<button onclick="girar('oraculo')">Girar</button>
+<div class="resultado" id="oraculoR"></div>
+</div>
+<div>
+<h2>Tiempo</h2>
+<div class="rueda">
+<span class="flecha">▼</span>
+<canvas id="tiempo" width="500" height="500"></canvas>
+</div>
+<button onclick="girar('tiempo')">Girar</button>
+<div class="resultado" id="tiempoR"></div>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>El mazo de la conciencia</h2>
+<div class="carta">
+<p id="familia">55 cartas</p>
+<div class="simbolo" id="simbolo">⚙</div>
+<h2 id="nombre">El misterio</h2>
+<p id="significado">Baraja y descubre tu carta.</p>
+<p id="contexto"></p>
+</div>
+<button onclick="sacar(false)">Sacar carta</button>
+<button onclick="sacar(true)">Consejo estoico</button>
+<button onclick="reiniciar()">Nueva lectura</button>
+</section>
+
+<section class="panel">
+<h2>Sobre el juego</h2>
+<p>El misterio es parte de la estética.
+El azar es la mecánica.
+La diversión es el propósito.</p>
+<small>
+Juego de creación original inspirado en la clásica bola 8 mágica. Sus respuestas se generan mediante el azar. El tarot, la Cábala, el estoicismo y la geometría son referencias artísticas y simbólicas. No implica adhesión a creencias religiosas o esotéricas, ni pretende adivinar, predecir el futuro o revelar verdades ocultas. Su finalidad es exclusivamente lúdica, con la posibilidad de estimular la imaginación y la reflexión personal.
+</small>
+<p>© 2026 · Creación original de Rosa</p>
+</section>
+</main>
+
+<script>
+const azar=n=>Math.floor(Math.random()*n);
+
+function dado(id,salida){
+const n=azar(6);
+document.getElementById(id).selectedIndex=n;
+document.getElementById(salida).textContent=n+1;
+}
+
+const ruedas={
+oraculo:[
+"Sí, sin duda","Todo apunta a que sí","Probablemente",
+"Hay posibilidades","Quizás","Depende de ti",
+"Depende de otros","Aún no","Poco probable",
+"Todo apunta a que no","No","El misterio continúa"
+],
+tiempo:[
+"Inmediatamente","En unos días","En unas semanas",
+"En un mes","En tres meses","En seis meses",
+"Antes de un año","El próximo año","En unos años",
+"Cuando menos lo esperes","Cuando cambien las circunstancias",
+"Tiempo indeterminado"
+]
+};
+
+const angulos={oraculo:0,tiempo:0};
+const ocupado={oraculo:false,tiempo:false};
+
+function dibujar(id,a){
+const c=document.getElementById(id);
+const x=c.getContext("2d");
+const lista=ruedas[id];
+const paso=2*Math.PI/lista.length;
+x.clearRect(0,0,500,500);
+x.save();
+x.translate(250,250);
+x.rotate(a);
+lista.forEach((texto,i)=>{
+const inicio=-Math.PI/2-paso/2+i*paso;
+x.beginPath();
+x.moveTo(0,0);
+x.arc(0,0,245,inicio,inicio+paso);
+x.closePath();
+x.fillStyle=i%2?"#513744":"#21454a";
+x.fill();
+x.strokeStyle="#d6a18b";
+x.stroke();
+x.save();
+x.rotate(inicio+paso/2);
+x.fillStyle="#f5d2bb";
+x.font="15px Georgia";
+x.textAlign="center";
+const palabras=texto.split(" ");
+let lineas=[""];
+palabras.forEach(p=>{
+let j=lineas.length-1;
+if((lineas[j]+" "+p).length>16)
+lineas.push(p);
+else lineas[j]+=(lineas[j]?" ":"")+p;
+});
+lineas.forEach((l,j)=>{
+x.fillText(l,170,(j-(lineas.length-1)/2)*17);
+});
+x.restore();
+});
+x.beginPath();
+x.arc(0,0,40,0,Math.PI*2);
+x.fillStyle="#bd8974";
+x.fill();
+x.strokeStyle="#ffe0bf";
+x.stroke();
+x.fillStyle="#26343a";
+x.font="45px Georgia";
+x.textAlign="center";
+x.fillText("⚙",0,15);
+x.restore();
+}
+
+function girar(id){
+if(ocupado[id])return;
+ocupado[id]=true;
+const n=azar(12);
+const inicio=angulos[id];
+const vuelta=2*Math.PI;
+const destino=-n*vuelta/12;
+const fin=inicio+5*vuelta+
+((destino-inicio)%vuelta+vuelta)%vuelta;
+const t0=performance.now();
+document.getElementById(id+"R").textContent="Girando...";
+function animar(t){
+const p=Math.min(1,(t-t0)/2500);
+const a=inicio+(fin-inicio)*(1-Math.pow(1-p,3));
+dibujar(id,a);
+if(p<1)requestAnimationFrame(animar);
+else{
+angulos[id]=fin%vuelta;
+ocupado[id]=false;
+document.getElementById(id+"R").textContent=ruedas[id][n];
+}
+}
+requestAnimationFrame(animar);
+}
+dibujar("oraculo",0);
+dibujar("tiempo",0);
+
+const cartas=[
+["El Loco","Libertad, comienzo y aventura. Explora lo desconocido sin olvidar las consecuencias.","☀"],
+["El Mago","Iniciativa y capacidad de transformar tus recursos en posibilidades.","✦"],
+["La Sacerdotisa","Intuición y conocimiento interior. Examina lo que todavía no comprendes.","☾"],
+["La Emperatriz","Creatividad, crecimiento y cuidado. Cultiva aquello que deseas desarrollar.","❀"],
+["El Emperador","Orden, estructura y autoridad. Examina tus límites y responsabilidades.","♜"],
+["Hierofante","Tradición, enseñanza y aprendizaje compartido.","⚜"],
+["Los Enamorados","Vínculos, elecciones y compromiso. Reflexiona sobre tus prioridades.","♡"],
+["El Carro","Voluntad, avance y dirección. Decide hacia dónde quieres ir.","⚙"],
+["La Justicia","Equidad y consecuencias. Examina los hechos antes de juzgar.","⚖"],
+["El Ermitaño","Reflexión y soledad elegida. Reserva tiempo para pensar.","✧"],
+["La Rueda de la Fortuna","Azar, ciclos y circunstancias cambiantes.","☸"],
+["La Fuerza","Valentía y autocontrol. La firmeza no exige violencia.","♌"],
+["La Inversión","Espera y cambio de perspectiva. Mira la situación desde otro ángulo.","◇"],
+["El Ciclo","Final de una etapa, transformación y renovación.","∞"],
+["La Templanza","Equilibrio, moderación e integración.","⚗"],
+["El Diablo","Dependencia y tentación. Examina aquello que condiciona tu libertad.","♠"],
+["La Torre","Ruptura y cambio de estructuras. Considera qué necesita reconstruirse.","♜"],
+["La Estrella","Esperanza, inspiración y confianza.","☆"],
+["La Luna","Imaginación e incertidumbre. Distingue los hechos de tus suposiciones.","☽"],
+["El Sol","Vitalidad, claridad y alegría.","☀"],
+["El Juicio","Revisión y toma de conciencia. Considera las consecuencias de tus actos.","⚖"],
+["El Mundo","Culminación, integración y plenitud.","◎"],
+["La Memoria","Recuerdos e identidad. Explora las huellas de tu pasado.","⌛"],
+["La Imaginación","Invención y nuevas posibilidades. Atrévete a pensar de otra manera.","✦"],
+["La Semilla","Potencial y crecimiento. Los pequeños comienzos también importan.","❀"],
+["El Puente","Conexión y comunicación. Busca maneras de acercar posiciones.","⌒"],
+["La Máscara","Identidad y apariencia. Examina los papeles que desempeñas.","◈"],
+["El Laberinto","Búsqueda y decisiones. El recorrido también enseña.","◎"],
+["La Voz","Expresión y escucha. Da espacio a lo que necesitas comunicar.","♫"],
+["El Refugio","Protección, seguridad y pertenencia.","⌂"],
+["La Comunidad","Cooperación, diversidad y ayuda mutua.","❖"],
+["La Huella","Influencia, legado y responsabilidad por tus acciones.","∞"],
+["Kéter","Corona. Explora tus aspiraciones y tu propósito.","♛"],
+["Jojmá","Sabiduría. Considera nuevas ideas y posibilidades.","✦"],
+["Biná","Entendimiento. Organiza tus ideas y examina sus implicaciones.","◇"],
+["Jésed","Generosidad y bondad. Reflexiona sobre lo que puedes compartir.","♡"],
+["Guevurá","Disciplina y límites. Considera cuándo es necesario decir no.","⚔"],
+["Tiféret","Belleza y armonía. Busca equilibrio entre necesidades opuestas.","☀"],
+["Nétzaj","Perseverancia. Examina qué merece tu esfuerzo continuado.","✧"],
+["Hod","Razón y comunicación. Ordena tus pensamientos.","⚙"],
+["Yesod","Fundamento. Examina las bases sobre las que construyes.","☾"],
+["Maljut","Realidad material. Lleva tus ideas a acciones concretas.","♜"],
+["Dáat","Conocimiento. Integra lo aprendido y formula nuevas preguntas.","◎"],
+["La Sabiduría","Distingue lo verdadero de lo aparente.","⚜"],
+["El Coraje","Actúa correctamente a pesar del miedo.","♜"],
+["La Justicia Estoica","Haz lo correcto, aunque no te beneficie.","⚖"],
+["La Moderación","No seas esclavo de tus deseos.","⚗"],
+["La Dicotomía del Control","Distingue lo que depende de ti de lo que no.","◇"],
+["Amor Fati","Acepta la realidad y aprende a vivir con ella.","∞"],
+["Memento Mori","Recuerda que tu tiempo es limitado.","⌛"],
+["El Presente","No desperdicies el ahora viviendo en el pasado o el futuro.","☀"],
+["La Adversidad","Busca oportunidades de aprendizaje ante los obstáculos.","⚙"],
+["La Perspectiva","Examina tus juicios antes de reaccionar.","◎"],
+["La Virtud","Actúa conforme a tus principios.","✦"],
+["La Serenidad","No entregues tu paz a las circunstancias externas.","☾"]
+];
+
+let usadas=new Set();
+
+function sacar(estoica){
+let opciones=cartas.map((c,i)=>i)
+.filter(i=>(!estoica||i>=43)&&!usadas.has(i));
+if(!opciones.length){
+usadas.clear();
+opciones=cartas.map((c,i)=>i)
+.filter(i=>!estoica||i>=43);
+}
+const i=opciones[azar(opciones.length)];
+usadas.add(i);
+const c=cartas[i];
+document.getElementById("familia").textContent=
+i<22?"Arcano del tarot":
+i<32?"Experiencia humana":
+i<43?"Árbol de la Vida":"Filosofía estoica";
+document.getElementById("nombre").textContent=c[0];
+document.getElementById("significado").textContent=c[1];
+document.getElementById("simbolo").textContent=c[2];
+document.getElementById("contexto").textContent=
+document.getElementById("area").value+" · "+
+document.getElementById("enfoque").value;
+}
+
+function reiniciar(){
+usadas.clear();
+document.getElementById("pregunta").value="";
+document.getElementById("nombre").textContent="El misterio";
+document.getElementById("familia").textContent="55 cartas";
+document.getElementById("simbolo").textContent="⚙";
+document.getElementById("significado").textContent="Baraja y descubre tu carta.";
+document.getElementById("contexto").textContent="";
+document.getElementById("oraculoR").textContent="";
+document.getElementById("tiempoR").textContent="";
+}
+
+const posiciones=[
+[150,30],[245,90],[55,90],[245,190],
+[55,190],[150,240],[245,285],[55,285],
+[150,300],[150,350],[150,140]
+];
+posiciones.forEach((p,i)=>{
+const ns="http://www.w3.org/2000/svg";
+const g=document.createElementNS(ns,"g");
+g.style.cursor="pointer";
+const c=document.createElementNS(ns,"circle");
+c.setAttribute("cx",p[0]);
+c.setAttribute("cy",p[1]);
+c.setAttribute("r",24);
+c.setAttribute("fill","#18383f");
+c.setAttribute("stroke","#e0aa92");
+c.setAttribute("stroke-width","2");
+const t=document.createElementNS(ns,"text");
+t.setAttribute("x",p[0]);
+t.setAttribute("y",p[1]+4);
+t.setAttribute("fill","#f2c8b0");
+t.setAttribute("font-size","10");
+t.setAttribute("text-anchor","middle");
+t.textContent=cartas[32+i][0];
+g.append(c,t);
+g.onclick=()=>{
+document.getElementById("sefira").textContent=
+cartas[32+i][0]+" — "+cartas[32+i][1];
+};
+document.getElementById("nodos").appendChild(g);
+});
+</script>
+</body>
+</html>
