@@ -1,420 +1,79 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>El Árbol de la Conciencia</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:radial-gradient(ellipse at top,#23474b,#09191f 70%);
-color:#edc4ae;
-font-family:Georgia,serif;
-text-align:center;
-min-height:100vh;
-padding:18px;
-}
-main{max-width:900px;margin:auto}
-h1{font-size:32px;font-weight:normal}
-h2{font-size:22px;font-weight:normal}
-.panel{
-border:1px solid #b98270;
-border-radius:16px;
-padding:18px;
-margin:20px 0;
-background:#10282e;
-box-shadow:0 0 20px #0005;
-}
-button,select,input{
-font-size:16px;
-padding:12px;
-border-radius:8px;
-border:1px solid #c38d77;
-margin:6px;
-max-width:100%;
-}
-button{
-background:linear-gradient(135deg,#f3c9b4,#ae7563);
-color:#291b19;
-cursor:pointer;
-font-weight:bold;
-}
-select,input{
-background:#091e25;
-color:#edc4ae;
-}
-input{width:95%}
-.ruedas{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:24px;
-}
-.rueda{
-width:250px;
-max-width:100%;
-margin:auto;
-position:relative;
-}
-canvas{
-width:100%;
-border-radius:50%;
-border:5px double #dda68c;
-box-shadow:0 0 18px #c38d7744;
-}
-.flecha{
-position:absolute;
-top:-8px;
-left:calc(50% - 12px);
-color:#ffe0b9;
-font-size:30px;
-z-index:2;
-}
-.resultado{
-min-height:45px;
-font-size:20px;
-color:#ffe1bc;
-padding:10px;
-}
-.carta{
-max-width:310px;
-min-height:340px;
-margin:20px auto;
-border:5px double #d6a18b;
-border-radius:18px;
-padding:22px;
-background:radial-gradient(ellipse,#34444b,#17232d);
-}
-.simbolo{font-size:85px;margin:25px 0}
-a{color:#e9b69b}
-small{line-height:1.6}
-svg{max-width:100%;height:auto}
-</style>
-</head>
-<body>
-<main>
-<a href="index.html">← Regresar</a>
-<h1>El Árbol de la Conciencia</h1>
-<p>El azar plantea. Los símbolos inspiran. Tú decides.</p>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>El Árbol de la Conciencia</title><style> *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#28494a,#09191f 75%);color:#edc4ae;font:17px Georgia,serif;text-align:center;min-height:100vh;padding:15px}main{max-width:780px;margin:auto}section{border:1px solid #b98270;background:#10282e;border-radius:16px;padding:18px;margin:18px 0}h1,h2,h3{font-weight:normal}button,select{font:inherit;padding:12px;margin:5px;border:1px solid #c38d77;border-radius:8px;max-width:100%}button{background:linear-gradient(135deg,#f3c9b4,#ae7563);color:#291b19;cursor:pointer}select{background:#091e25;color:inherit}a{color:inherit}svg{max-width:100%;height:auto}.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.card{width:135px;border:4px double #d6a18b;border-radius:12px;padding:12px;background:radial-gradient(#34444b,#17232d)}.symbol{font-size:44px}#story,#details{text-align:left;line-height:1.6}canvas{width:230px;max-width:100%;border:4px double #d6a18b;border-radius:50%}.wheel{position:relative;display:inline-block}.wheel:before{content:'▼';position:absolute;top:-12px;left:46%;font-size:25px;color:#ffe0b9}small{line-height:1.5}button:disabled{opacity:.5} [hidden]{display:none!important}</style><main><a href="index.html">← Regresar</a><h1>El Árbol de la Conciencia</h1><p>El azar plantea. Los símbolos inspiran. Tú decides.</p><section id="setup"><h2>La intención</h2><p>Formula tu pregunta mentalmente. No necesitas escribirla.</p><select id="area"></select><select id="sub"></select><button id="random">🎲 Al azar</button><br><button id="start">Comenzar el recorrido</button></section><section id="board" hidden><h2>El recorrido</h2><svg id="tree" viewBox="0 0 320 410" width="320"></svg><p id="status"></p><div id="actions"></div><div id="wheelbox" hidden><div class="wheel"><canvas id="oracle" width="500" height="500"></canvas></div><div class="wheel"><canvas id="time" width="500" height="500"></canvas></div><p id="wheelresult"></p></div></section><section id="journal" hidden><h2>Las cartas del camino</h2><div class="cards" id="cards"></div><div id="story"></div></section><section id="ending" hidden><h2 id="headline"></h2><p id="brief"></p><button id="more">Mostrar interpretación completa</button><div id="details" hidden></div><div id="after"></div></section><button id="reset" hidden>Nueva partida</button><section><small>Juego narrativo de azar. Las cartas, las ruedas y el árbol son recursos simbólicos y artísticos. No predicen el futuro ni revelan sentimientos o hechos ocultos. No se recogen preguntas ni datos personales. © 2026 · Creación original de Rosa.</small></section></main><script>const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)];const deck=`El Loco|☀|reinicio|libertad y nuevos comienzos|precipitación y falta de compromiso
+El Mago|✦|avance|iniciativa y recursos|manipulación o exceso de confianza
+La Sacerdotisa|☾|duda|observación y reflexión|silencio y suposiciones
+La Emperatriz|❀|avance|crecimiento y cuidado|sobreprotección y dependencia
+El Emperador|♜|estabilidad|orden y responsabilidad|rigidez y control
+Hierofante|⚜|estabilidad|aprendizaje y acuerdos|presión de las convenciones
+Los Enamorados|♡|vínculo|elección y compromiso|incompatibilidad e indecisión
+El Carro|⚙|avance|dirección y voluntad|prisas y enfrentamiento
+La Justicia|⚖|balance|equidad y consecuencias|desequilibrio y exigencias
+El Ermitaño|✧|pausa|reflexión y autonomía|aislamiento y distancia
+La Rueda de la Fortuna|☸|cambio|circunstancias cambiantes|inestabilidad y azar
+La Fuerza|♌|avance|valentía y autocontrol|agotamiento por resistir
+La Inversión|◇|pausa|cambio de perspectiva|estancamiento y sacrificio
+El Ciclo|∞|ruptura|cierre y transformación|pérdida y resistencia al final
+La Templanza|⚗|balance|moderación y negociación|renuncias excesivas
+El Diablo|♠|conflicto|reconocer dependencias|obsesión y dinámicas dañinas
+La Torre|♜|ruptura|cuestionar estructuras|ruptura y pérdida de estabilidad
+La Estrella|☆|avance|esperanza e inspiración|idealización y expectativas irreales
+La Luna|☽|duda|imaginación y sensibilidad|confusión y temor
+El Sol|☀|avance|claridad y vitalidad|optimismo excesivo
+El Juicio|⚖|cambio|revisión y responsabilidad|culpa y decisiones aplazadas
+El Mundo|◎|cierre|culminación e integración|final sin continuidad
+La Memoria|⌛|pausa|experiencia y recuerdos|apego al pasado
+La Imaginación|✦|reinicio|inventiva y alternativas|fantasías sin fundamento
+La Semilla|❀|avance|potencial y paciencia|progreso lento o fallido
+El Puente|⌒|vínculo|comunicación y acercamiento|esfuerzo unilateral
+La Máscara|◈|duda|revisión de la identidad|apariencias y falta de autenticidad
+El Laberinto|◎|duda|exploración de alternativas|desorientación y decisiones difíciles
+La Voz|♫|vínculo|expresión y escucha|malentendidos y silencios
+El Refugio|⌂|estabilidad|protección y pertenencia|miedo a salir de lo conocido
+La Comunidad|❖|vínculo|cooperación y apoyo|presión del grupo
+La Huella|∞|cierre|legado y responsabilidad|consecuencias persistentes
+Kéter|♛|reinicio|aspiraciones y propósito|metas inalcanzables
+Jojmá|✦|avance|ideas y posibilidades|impulsividad
+Biná|◇|balance|entendimiento y organización|análisis paralizante
+Jésed|♡|vínculo|generosidad y cuidado|dar sin reciprocidad
+Guevurá|⚔|conflicto|disciplina y límites|severidad y distanciamiento
+Tiféret|☀|balance|armonía y equilibrio|evitar conflictos necesarios
+Nétzaj|✧|avance|perseverancia|insistencia inútil
+Hod|⚙|balance|razón y comunicación|intelectualizar emociones
+Yesod|☾|estabilidad|fundamentos y seguridad|bases frágiles
+Maljut|♜|estabilidad|realidad y acción concreta|limitaciones materiales
+Dáat|◎|duda|integración del conocimiento|incertidumbre persistente
+La Sabiduría|⚜|balance|distinguir hechos de apariencias|juicios precipitados
+El Coraje|♜|avance|actuar pese al miedo|temeridad
+La Justicia Estoica|⚖|balance|actuar con equidad|confundir justicia con venganza
+La Moderación|⚗|balance|regular los deseos|privación excesiva
+La Dicotomía del Control|◇|balance|distinguir lo controlable|intentar controlar a otros
+Amor Fati|∞|cambio|aceptar la realidad|confundir aceptación con resignación
+Memento Mori|⌛|cierre|recordar el valor del tiempo|urgencia innecesaria
+El Presente|☀|pausa|atender al momento actual|ignorar consecuencias futuras
+La Adversidad|⚙|conflicto|afrontar obstáculos|desgaste sin recompensa
+La Perspectiva|◎|duda|examinar los juicios|relativizar problemas reales
+La Virtud|✦|balance|actuar según principios|rigidez moral
+La Serenidad|☾|pausa|preservar la calma|evitar decisiones difíciles`.split('\n').map((s,i)=>{let [name,symbol,tag,good,bad]=s.split('|');return {name,symbol,tag,good,bad,i}});
+const domains={ 'Amor y relaciones':['Relación actual','Encontrar pareja','Expareja','Sentimientos y compatibilidad','Separación o reconciliación'], 'Familia y entorno':['Convivencia','Hijos','Conflictos familiares','Amistades','Distanciamiento'], 'Trabajo y economía':['Empleo actual','Buscar empleo','Cambio profesional','Ahorro y gastos','Proyectos económicos'], 'Cuerpo y bienestar':['Hábitos','Descanso','Equilibrio emocional','Motivación'], 'Creatividad y proyectos':['Inspiración','Proyecto artístico','Aprendizaje','Colaboraciones','Reconocimiento'], 'Identidad y propósito':['Decisiones','Cambios vitales','Miedos','Autonomía','Crecimiento personal']};const focus=['¿Qué está sucediendo?','¿Qué tengo a mi favor?','¿Qué me está limitando?','¿Qué no estoy viendo?','¿Qué puedo hacer?','¿Qué posibilidades puedo explorar?'];const contexts=[['el vínculo afectivo','una conversación honesta o un acercamiento','una separación, un rechazo o una relación sin reciprocidad','revisar expectativas y límites sin atribuir sentimientos a nadie'],['la convivencia y los vínculos cercanos','un acuerdo o una colaboración','un distanciamiento o un conflicto que no se resuelve','distinguir tus responsabilidades de las ajenas'],['la situación laboral o económica','una oportunidad o una mejora de condiciones','la pérdida de un empleo, una oportunidad fallida o un gasto imprevisto','contrastar condiciones y recursos reales'],['los hábitos y el bienestar cotidiano','una rutina más sostenible','una interrupción de los hábitos o una etapa de desgaste','observar necesidades concretas sin extraer conclusiones médicas'],['el proyecto y la expresión creativa','un avance o una colaboración fructífera','un proyecto cancelado, una colaboración rota o falta de reconocimiento','revisar objetivos, recursos y expectativas'],['las decisiones y la autonomía personal','una dirección nueva o mayor independencia','una renuncia o un cambio no deseado','distinguir tus valores de las expectativas externas']];
+const wheels={oracle:['Sí, sin duda','Todo apunta a que sí','Probablemente','Hay posibilidades','Quizás','Depende de ti','Depende de otros','Aún no','Poco probable','Todo apunta a que no','No','El misterio continúa'],time:['Inmediatamente','En unos días','En unas semanas','En un mes','En tres meses','En seis meses','Antes de un año','El próximo año','En unos años','Cuando menos lo esperes','Cuando cambien las circunstancias','Tiempo indeterminado']};const tau=Math.PI*2;function paint(id,a){let x=$(id).getContext('2d');x.clearRect(0,0,500,500);x.save();x.translate(250,250);x.rotate(a);wheels[id].forEach((s,i)=>{let p=tau/12,b=-Math.PI/2-p/2+i*p;x.beginPath();x.moveTo(0,0);x.arc(0,0,245,b,b+p);x.closePath();x.fillStyle=i%2?'#513744':'#21454a';x.fill();x.strokeStyle='#d6a18b';x.stroke();x.save();x.rotate(b+p/2);x.fillStyle='#f5d2bb';x.font='15px Georgia';x.textAlign='center';let lines=[''];for(let w of s.split(' ')){let j=lines.length-1;if((lines[j]+' '+w).length>16)lines.push(w);else lines[j]+=(lines[j]?' ':'')+w}lines.forEach((l,j)=>x.fillText(l,170,(j-(lines.length-1)/2)*17));x.restore()});x.beginPath();x.arc(0,0,38,0,tau);x.fillStyle='#bd8974';x.fill();x.restore()}
+const titles={reinicio:'Reinicio',avance:'Avance posible',duda:'Incertidumbre',estabilidad:'Continuidad',vínculo:'Vínculos y acuerdos',balance:'Equilibrio y decisiones',pausa:'Estancamiento o espera',cambio:'Transformación',ruptura:'Ruptura o pérdida',conflicto:'Conflicto y resistencia',cierre:'Final de etapa'};const hard=['ruptura','conflicto'],soft=['avance','vínculo','estabilidad'];
+function relation(a,b){if(a.tag===b.tag)return `${b.name} refuerza el tema de ${a.good}, aunque también puede intensificar ${a.bad}.`;if(hard.includes(a.tag)&&['reinicio','avance'].includes(b.tag))return `${a.name} introduce una pérdida o dificultad; ${b.name} abre una alternativa posterior, sin garantizar que se recupere lo perdido.`;if(soft.includes(a.tag)&&hard.includes(b.tag))return `${a.name} plantea ${a.good}, pero ${b.name} cuestiona su continuidad mediante ${b.bad}.`;return `${b.name} matiza a ${a.name}: ${a.good} debe leerse junto con ${b.good} y el riesgo de ${b.bad}.`}
 
-<section class="panel">
-<h2>El Árbol de la Vida</h2>
-<svg viewBox="0 0 300 380" width="300">
-<g stroke="#b98270" stroke-width="2" fill="none">
-<path d="M150 30L55 90L55 190L150 240L245 190L245 90L150 30L150 340M55 90L245 90M55 190L245 190M55 90L150 240L245 90M55 190L55 285L150 340L245 285L245 190M55 285L245 285M55 285L150 240L245 285"/>
-</g>
-<g id="nodos"></g>
-</svg>
-<p id="sefira">Pulsa una esfera para explorar su significado.</p>
-</section>
-
-<section class="panel">
-<h2>Tu consulta</h2>
-<input id="pregunta" placeholder="Escribe tu pregunta, si lo deseas">
-<p>Elige un área o deja que decida el dado.</p>
-<select id="area">
-<option>Amor y relaciones</option>
-<option>Familia y entorno</option>
-<option>Trabajo y economía</option>
-<option>Cuerpo y bienestar</option>
-<option>Creatividad y proyectos</option>
-<option>Identidad y propósito</option>
-</select>
-<button onclick="dado('area','d1')">🎲 <span id="d1">Área</span></button>
-<p>¿Qué quieres explorar?</p>
-<select id="enfoque">
-<option>¿Qué está sucediendo?</option>
-<option>¿Qué tengo a mi favor?</option>
-<option>¿Qué me está limitando?</option>
-<option>¿Qué no estoy viendo?</option>
-<option>¿Qué puedo hacer?</option>
-<option>¿Qué posibilidades puedo explorar?</option>
-</select>
-<button onclick="dado('enfoque','d2')">🎲 <span id="d2">Consulta</span></button>
-</section>
-
-<section class="panel">
-<h2>Las ruedas del azar</h2>
-<div class="ruedas">
-<div>
-<h2>Oráculo</h2>
-<div class="rueda">
-<span class="flecha">▼</span>
-<canvas id="oraculo" width="500" height="500"></canvas>
-</div>
-<button onclick="girar('oraculo')">Girar</button>
-<div class="resultado" id="oraculoR"></div>
-</div>
-<div>
-<h2>Tiempo</h2>
-<div class="rueda">
-<span class="flecha">▼</span>
-<canvas id="tiempo" width="500" height="500"></canvas>
-</div>
-<button onclick="girar('tiempo')">Girar</button>
-<div class="resultado" id="tiempoR"></div>
-</div>
-</div>
-</section>
-
-<section class="panel">
-<h2>El mazo de la conciencia</h2>
-<div class="carta">
-<p id="familia">55 cartas</p>
-<div class="simbolo" id="simbolo">⚙</div>
-<h2 id="nombre">El misterio</h2>
-<p id="significado">Baraja y descubre tu carta.</p>
-<p id="contexto"></p>
-</div>
-<button onclick="sacar(false)">Sacar carta</button>
-<button onclick="sacar(true)">Consejo estoico</button>
-<button onclick="reiniciar()">Nueva lectura</button>
-</section>
-
-<section class="panel">
-<h2>Sobre el juego</h2>
-<p>El misterio es parte de la estética.
-El azar es la mecánica.
-La diversión es el propósito.</p>
-<small>
-Juego de creación original inspirado en la clásica bola 8 mágica. Sus respuestas se generan mediante el azar. El tarot, la Cábala, el estoicismo y la geometría son referencias artísticas y simbólicas. No implica adhesión a creencias religiosas o esotéricas, ni pretende adivinar, predecir el futuro o revelar verdades ocultas. Su finalidad es exclusivamente lúdica, con la posibilidad de estimular la imaginación y la reflexión personal.
-</small>
-<p>© 2026 · Creación original de Rosa</p>
-</section>
-</main>
-
-<script>
-const azar=n=>Math.floor(Math.random()*n);
-
-function dado(id,salida){
-const n=azar(6);
-document.getElementById(id).selectedIndex=n;
-document.getElementById(salida).textContent=n+1;
-}
-
-const ruedas={
-oraculo:[
-"Sí, sin duda","Todo apunta a que sí","Probablemente",
-"Hay posibilidades","Quizás","Depende de ti",
-"Depende de otros","Aún no","Poco probable",
-"Todo apunta a que no","No","El misterio continúa"
-],
-tiempo:[
-"Inmediatamente","En unos días","En unas semanas",
-"En un mes","En tres meses","En seis meses",
-"Antes de un año","El próximo año","En unos años",
-"Cuando menos lo esperes","Cuando cambien las circunstancias",
-"Tiempo indeterminado"
-]
-};
-
-const angulos={oraculo:0,tiempo:0};
-const ocupado={oraculo:false,tiempo:false};
-
-function dibujar(id,a){
-const c=document.getElementById(id);
-const x=c.getContext("2d");
-const lista=ruedas[id];
-const paso=2*Math.PI/lista.length;
-x.clearRect(0,0,500,500);
-x.save();
-x.translate(250,250);
-x.rotate(a);
-lista.forEach((texto,i)=>{
-const inicio=-Math.PI/2-paso/2+i*paso;
-x.beginPath();
-x.moveTo(0,0);
-x.arc(0,0,245,inicio,inicio+paso);
-x.closePath();
-x.fillStyle=i%2?"#513744":"#21454a";
-x.fill();
-x.strokeStyle="#d6a18b";
-x.stroke();
-x.save();
-x.rotate(inicio+paso/2);
-x.fillStyle="#f5d2bb";
-x.font="15px Georgia";
-x.textAlign="center";
-const palabras=texto.split(" ");
-let lineas=[""];
-palabras.forEach(p=>{
-let j=lineas.length-1;
-if((lineas[j]+" "+p).length>16)
-lineas.push(p);
-else lineas[j]+=(lineas[j]?" ":"")+p;
-});
-lineas.forEach((l,j)=>{
-x.fillText(l,170,(j-(lineas.length-1)/2)*17);
-});
-x.restore();
-});
-x.beginPath();
-x.arc(0,0,40,0,Math.PI*2);
-x.fillStyle="#bd8974";
-x.fill();
-x.strokeStyle="#ffe0bf";
-x.stroke();
-x.fillStyle="#26343a";
-x.font="45px Georgia";
-x.textAlign="center";
-x.fillText("⚙",0,15);
-x.restore();
-}
-
-function girar(id){
-if(ocupado[id])return;
-ocupado[id]=true;
-const n=azar(12);
-const inicio=angulos[id];
-const vuelta=2*Math.PI;
-const destino=-n*vuelta/12;
-const fin=inicio+5*vuelta+
-((destino-inicio)%vuelta+vuelta)%vuelta;
-const t0=performance.now();
-document.getElementById(id+"R").textContent="Girando...";
-function animar(t){
-const p=Math.min(1,(t-t0)/2500);
-const a=inicio+(fin-inicio)*(1-Math.pow(1-p,3));
-dibujar(id,a);
-if(p<1)requestAnimationFrame(animar);
-else{
-angulos[id]=fin%vuelta;
-ocupado[id]=false;
-document.getElementById(id+"R").textContent=ruedas[id][n];
-}
-}
-requestAnimationFrame(animar);
-}
-dibujar("oraculo",0);
-dibujar("tiempo",0);
-
-const cartas=[
-["El Loco","Libertad, comienzo y aventura. Explora lo desconocido sin olvidar las consecuencias.","☀"],
-["El Mago","Iniciativa y capacidad de transformar tus recursos en posibilidades.","✦"],
-["La Sacerdotisa","Intuición y conocimiento interior. Examina lo que todavía no comprendes.","☾"],
-["La Emperatriz","Creatividad, crecimiento y cuidado. Cultiva aquello que deseas desarrollar.","❀"],
-["El Emperador","Orden, estructura y autoridad. Examina tus límites y responsabilidades.","♜"],
-["Hierofante","Tradición, enseñanza y aprendizaje compartido.","⚜"],
-["Los Enamorados","Vínculos, elecciones y compromiso. Reflexiona sobre tus prioridades.","♡"],
-["El Carro","Voluntad, avance y dirección. Decide hacia dónde quieres ir.","⚙"],
-["La Justicia","Equidad y consecuencias. Examina los hechos antes de juzgar.","⚖"],
-["El Ermitaño","Reflexión y soledad elegida. Reserva tiempo para pensar.","✧"],
-["La Rueda de la Fortuna","Azar, ciclos y circunstancias cambiantes.","☸"],
-["La Fuerza","Valentía y autocontrol. La firmeza no exige violencia.","♌"],
-["La Inversión","Espera y cambio de perspectiva. Mira la situación desde otro ángulo.","◇"],
-["El Ciclo","Final de una etapa, transformación y renovación.","∞"],
-["La Templanza","Equilibrio, moderación e integración.","⚗"],
-["El Diablo","Dependencia y tentación. Examina aquello que condiciona tu libertad.","♠"],
-["La Torre","Ruptura y cambio de estructuras. Considera qué necesita reconstruirse.","♜"],
-["La Estrella","Esperanza, inspiración y confianza.","☆"],
-["La Luna","Imaginación e incertidumbre. Distingue los hechos de tus suposiciones.","☽"],
-["El Sol","Vitalidad, claridad y alegría.","☀"],
-["El Juicio","Revisión y toma de conciencia. Considera las consecuencias de tus actos.","⚖"],
-["El Mundo","Culminación, integración y plenitud.","◎"],
-["La Memoria","Recuerdos e identidad. Explora las huellas de tu pasado.","⌛"],
-["La Imaginación","Invención y nuevas posibilidades. Atrévete a pensar de otra manera.","✦"],
-["La Semilla","Potencial y crecimiento. Los pequeños comienzos también importan.","❀"],
-["El Puente","Conexión y comunicación. Busca maneras de acercar posiciones.","⌒"],
-["La Máscara","Identidad y apariencia. Examina los papeles que desempeñas.","◈"],
-["El Laberinto","Búsqueda y decisiones. El recorrido también enseña.","◎"],
-["La Voz","Expresión y escucha. Da espacio a lo que necesitas comunicar.","♫"],
-["El Refugio","Protección, seguridad y pertenencia.","⌂"],
-["La Comunidad","Cooperación, diversidad y ayuda mutua.","❖"],
-["La Huella","Influencia, legado y responsabilidad por tus acciones.","∞"],
-["Kéter","Corona. Explora tus aspiraciones y tu propósito.","♛"],
-["Jojmá","Sabiduría. Considera nuevas ideas y posibilidades.","✦"],
-["Biná","Entendimiento. Organiza tus ideas y examina sus implicaciones.","◇"],
-["Jésed","Generosidad y bondad. Reflexiona sobre lo que puedes compartir.","♡"],
-["Guevurá","Disciplina y límites. Considera cuándo es necesario decir no.","⚔"],
-["Tiféret","Belleza y armonía. Busca equilibrio entre necesidades opuestas.","☀"],
-["Nétzaj","Perseverancia. Examina qué merece tu esfuerzo continuado.","✧"],
-["Hod","Razón y comunicación. Ordena tus pensamientos.","⚙"],
-["Yesod","Fundamento. Examina las bases sobre las que construyes.","☾"],
-["Maljut","Realidad material. Lleva tus ideas a acciones concretas.","♜"],
-["Dáat","Conocimiento. Integra lo aprendido y formula nuevas preguntas.","◎"],
-["La Sabiduría","Distingue lo verdadero de lo aparente.","⚜"],
-["El Coraje","Actúa correctamente a pesar del miedo.","♜"],
-["La Justicia Estoica","Haz lo correcto, aunque no te beneficie.","⚖"],
-["La Moderación","No seas esclavo de tus deseos.","⚗"],
-["La Dicotomía del Control","Distingue lo que depende de ti de lo que no.","◇"],
-["Amor Fati","Acepta la realidad y aprende a vivir con ella.","∞"],
-["Memento Mori","Recuerda que tu tiempo es limitado.","⌛"],
-["El Presente","No desperdicies el ahora viviendo en el pasado o el futuro.","☀"],
-["La Adversidad","Busca oportunidades de aprendizaje ante los obstáculos.","⚙"],
-["La Perspectiva","Examina tus juicios antes de reaccionar.","◎"],
-["La Virtud","Actúa conforme a tus principios.","✦"],
-["La Serenidad","No entregues tu paz a las circunstancias externas.","☾"]
-];
-
-let usadas=new Set();
-
-function sacar(estoica){
-let opciones=cartas.map((c,i)=>i)
-.filter(i=>(!estoica||i>=43)&&!usadas.has(i));
-if(!opciones.length){
-usadas.clear();
-opciones=cartas.map((c,i)=>i)
-.filter(i=>!estoica||i>=43);
-}
-const i=opciones[azar(opciones.length)];
-usadas.add(i);
-const c=cartas[i];
-document.getElementById("familia").textContent=
-i<22?"Arcano del tarot":
-i<32?"Experiencia humana":
-i<43?"Árbol de la Vida":"Filosofía estoica";
-document.getElementById("nombre").textContent=c[0];
-document.getElementById("significado").textContent=c[1];
-document.getElementById("simbolo").textContent=c[2];
-document.getElementById("contexto").textContent=
-document.getElementById("area").value+" · "+
-document.getElementById("enfoque").value;
-}
-
-function reiniciar(){
-usadas.clear();
-document.getElementById("pregunta").value="";
-document.getElementById("nombre").textContent="El misterio";
-document.getElementById("familia").textContent="55 cartas";
-document.getElementById("simbolo").textContent="⚙";
-document.getElementById("significado").textContent="Baraja y descubre tu carta.";
-document.getElementById("contexto").textContent="";
-document.getElementById("oraculoR").textContent="";
-document.getElementById("tiempoR").textContent="";
-}
-
-const posiciones=[
-[150,30],[245,90],[55,90],[245,190],
-[55,190],[150,240],[245,285],[55,285],
-[150,300],[150,350],[150,140]
-];
-posiciones.forEach((p,i)=>{
-const ns="http://www.w3.org/2000/svg";
-const g=document.createElementNS(ns,"g");
-g.style.cursor="pointer";
-const c=document.createElementNS(ns,"circle");
-c.setAttribute("cx",p[0]);
-c.setAttribute("cy",p[1]);
-c.setAttribute("r",24);
-c.setAttribute("fill","#18383f");
-c.setAttribute("stroke","#e0aa92");
-c.setAttribute("stroke-width","2");
-const t=document.createElementNS(ns,"text");
-t.setAttribute("x",p[0]);
-t.setAttribute("y",p[1]+4);
-t.setAttribute("fill","#f2c8b0");
-t.setAttribute("font-size","10");
-t.setAttribute("text-anchor","middle");
-t.textContent=cartas[32+i][0];
-g.append(c,t);
-g.onclick=()=>{
-document.getElementById("sefira").textContent=
-cartas[32+i][0]+" — "+cartas[32+i][1];
-};
-document.getElementById("nodos").appendChild(g);
-});
-</script>
-</body>
-</html>
+const pos=[[160,30],[265,95],[55,95],[265,185],[55,185],[160,230],[265,300],[55,300],[160,330],[160,385],[160,140]];
+const edges=[[0,1],[0,2],[0,10],[1,2],[1,3],[2,4],[1,10],[2,10],[10,5],[3,4],[3,5],[4,5],[3,6],[4,7],[5,6],[5,7],[5,8],[6,8],[7,8],[6,9],[7,9],[8,9]];
+const svgNS='http://www.w3.org/2000/svg';let state=null,epoch=0;
+function el(tag,attrs){let e=document.createElementNS(svgNS,tag);for(let k in attrs)e.setAttribute(k,attrs[k]);return e}
+function tree(){let t=$('tree');t.replaceChildren();for(let [a,b] of edges){let active=state.path.some((n,i)=>i&&((n===a&&state.path[i-1]===b)||(n===b&&state.path[i-1]===a)));t.append(el('line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],stroke:active?'#ffcf91':'#76574f','stroke-width':active?5:1.5}))}pos.forEach(([x,y],i)=>{t.append(el('circle',{cx:x,cy:y,r:25,fill:state.node===i?'#b98270':state.path.includes(i)?'#654b48':'#18383f',stroke:'#e0aa92','stroke-width':2}));let a=el('text',{x,y:y+4,'text-anchor':'middle','font-size':11,fill:state.node===i?'#171d20':'#f2c8b0'});a.textContent=deck[32+i].name;t.append(a)})}
+function opts(id,a){$(id).replaceChildren(...a.map(v=>new Option(v,v)))}opts('area',Object.keys(domains));function subs(){opts('sub',domains[$('area').value])}subs();$('area').onchange=subs;$('random').onclick=()=>{$('area').selectedIndex=rand(Object.keys(domains).length);subs();$('sub').selectedIndex=rand($('sub').length)};
+function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).append(b);return b}function para(parent,text){let p=document.createElement('p');p.textContent=text;$(parent).append(p)}
+function draw(stoic=false){let pool=deck.filter(c=>!state.used.includes(c.i)&&(stoic?c.i>=43:c.i<43));let c=pick(pool);state.used.push(c.i);return c}
+function card(c,role){let d=document.createElement('div');d.className='card';let a=document.createElement('div');a.className='symbol';a.textContent=c.symbol;d.append(a);let b=document.createElement('strong');b.textContent=c.name;d.append(b);let p=document.createElement('p');p.textContent=role;d.append(p);$('cards').append(d)}
+function log(text){state.log.push(text);para('story',text)}function actions(text){$('status').textContent=text;$('actions').replaceChildren()}
+function start(){let die=1+rand(6),node=rand(11);state={area:$('area').value,sub:$('sub').value,ctx:contexts[$('area').selectedIndex],die,node,path:[node],used:[],cards:[],log:[],choices:[],limit:3+Math.floor((die-1)/2),extra:0};$('setup').hidden=true;for(let id of ['board','journal','reset'])$(id).hidden=false;tree();log(`El dado muestra ${die}. La entrada es ${deck[32+node].name}: ${deck[32+node].good}. El recorrido tendrá ${state.limit} encuentros iniciales. Ámbito: ${state.area} · ${state.sub}.`);actions('La primera esfera abre la historia.');button('actions','Descubrir la primera carta',encounter)}
+function neighbors(n){return edges.filter(e=>e.includes(n)).map(e=>e[0]===n?e[1]:e[0])}
+function encounter(){let c=draw(),prev=state.cards.at(-1),sphere=deck[32+state.node];state.cards.push(c);card(c,sphere.name);log(`${sphere.name} sitúa ${c.name} bajo el tema de ${sphere.good}. ${prev?relation(prev,c):'La situación inicial gira en torno a '+c.good+', con el riesgo de '+c.bad+'.'}`);if(state.cards.length>=state.limit|| (c.tag==='cierre'&&state.cards.length>=2)){actions('El recorrido llega a una resolución provisional.');button('actions','Girar las ruedas del desenlace',resolve);return}let ns=neighbors(state.node),fresh=ns.filter(n=>!state.path.includes(n));if(fresh.length)ns=fresh;let choices=ns.map(n=>({n,score:deck[32+n].tag===c.tag?3:0}));choices.sort((a,b)=>b.score-a.score);let a=choices[0].n,b=pick(ns.filter(n=>n!==a).length?ns.filter(n=>n!==a):ns);if(c.tag==='ruptura'||c.tag==='reinicio'){a=neighbors(state.node).find(n=>state.path.includes(n))??a}let prompt={ruptura:'Una estructura se rompe: ¿revisar lo anterior o explorar otra vía?',reinicio:'Se abre un reinicio: ¿volver sobre tus pasos o cambiar de rumbo?',duda:'Una incógnita exige explorar otra perspectiva.',balance:'Una decisión abre dos perspectivas.',conflicto:'La resistencia obliga a reconsiderar el camino.',pausa:'La espera invita a revisar la situación.'}[c.tag]||'La historia abre nuevos caminos.';actions(prompt);for(let n of [...new Set([a,b])])button('actions',deck[32+n].name+' · '+deck[32+n].good,()=>move(n));button('actions','🎲 Dejar que decida el azar',()=>move(pick([a,b])))}
+function move(n){state.choices.push(deck[32+n].name);state.node=n;state.path.push(n);tree();encounter()}
+function spin(id,n){return new Promise(done=>{let e=epoch,start=performance.now(),end=5*tau-n*tau/12;function frame(t){if(e!==epoch)return;let p=Math.min(1,(t-start)/1500);paint(id,end*(1-(1-p)**3));if(p<1)requestAnimationFrame(frame);else done()}requestAnimationFrame(frame)})}
+async function resolve(){actions('Las ruedas introducen las circunstancias del desenlace.');$('wheelbox').hidden=false;state.o=rand(12);state.t=rand(12);let e=epoch;await Promise.all([spin('oracle',state.o),spin('time',state.t)]);if(e!==epoch)return;$('wheelresult').textContent=wheels.oracle[state.o]+' · '+wheels.time[state.t];log('Las ruedas introducen «'+wheels.oracle[state.o]+'» y «'+wheels.time[state.t]+'».');state.stoic=draw(true);card(state.stoic,'Cierre estoico');finish()}
+function finish(){let cs=state.cards,last=cs.at(-1),first=cs[0],hard=cs.some(c=>['ruptura','conflicto'].includes(c.tag)),negative=state.o>=8&&state.o<=10,positive=state.o<=3;let ctx=state.ctx;let outcome=negative?(hard?'Ruptura, pérdida o renuncia':'Expectativas frustradas'):last.tag==='reinicio'?'Reinicio':hard&&['avance','vínculo','balance'].includes(last.tag)?'Reconstrucción incierta':titles[last.tag];$('headline').textContent=outcome;$('brief').textContent=`En ${state.sub.toLowerCase()}, el recorrido pasa de ${first.good} a ${last.good}. ${negative?'La rueda cuestiona la continuidad de lo esperado.':positive?'La rueda abre una posibilidad favorable, sin borrar las dificultades.':'El resultado queda condicionado por circunstancias todavía abiertas.'}`;$('details').replaceChildren();para('details',`La historia comienza en ${deck[32+state.path[0]].name}, desde la perspectiva de ${deck[32+state.path[0]].good}. El dado determina la extensión del recorrido y las decisiones conducen por ${state.path.map(n=>deck[32+n].name).join(' → ')}. En el contexto de ${ctx[0]}, esta secuencia permite imaginar ${positive?ctx[1]:negative?ctx[2]:'una situación cuyo desenlace depende de condiciones no resueltas'}.`);for(let i=1;i<cs.length;i++)para('details',relation(cs[i-1],cs[i])+` La esfera ${deck[32+state.path[Math.min(i,state.path.length-1)]].name} añade la cuestión de ${deck[32+state.path[Math.min(i,state.path.length-1)]].good}.`);para('details',hard?`La dificultad no desaparece por el hecho de que otras cartas sean favorables. En esta historia cabe ${ctx[2]}. Un reinicio puede ocurrir dentro de la situación original o fuera de ella.`:`La ausencia de una ruptura explícita no garantiza continuidad. El riesgo de ${last.bad} puede alterar el desenlace.`);para('details',`El oráculo aporta «${wheels.oracle[state.o]}». ${negative?'Esto introduce una tensión con cualquier señal favorable.':positive&&hard?'Contrasta con las cartas difíciles: avanzar no equivale necesariamente a recuperar lo perdido.':'Debe leerse junto con las cartas, no como una respuesta independiente.'} El tiempo simbólico es «${wheels.time[state.t]}», un marco ficticio y no un plazo real.`);para('details',`Cierre estoico — ${state.stoic.name}: ${state.stoic.good}. En este ámbito, una reflexión posible es ${ctx[3]}. También conviene reconocer el riesgo de ${state.stoic.bad}.`);$('ending').hidden=false;actions('El recorrido ha concluido. Puedes explorar una consecuencia.');$('after').replaceChildren();if(state.extra<3)button('after','Explorar una consecuencia · carta aclaratoria',()=>{state.extra++;let c=draw(),prev=state.cards.at(-1);state.cards.push(c);card(c,'Consecuencia '+state.extra);log(relation(prev,c));finish()});$('ending').scrollIntoView({behavior:'smooth'})}
+$('more').onclick=()=>{$('details').hidden=!$('details').hidden;$('more').textContent=$('details').hidden?'Mostrar interpretación completa':'Mostrar menos'};$('start').onclick=start;$('reset').onclick=()=>{epoch++;state=null;for(let id of ['board','journal','ending','reset','wheelbox','details'])$(id).hidden=true;for(let id of ['cards','story','actions','after','wheelresult'])$(id).replaceChildren();$('more').textContent='Mostrar interpretación completa';$('setup').hidden=false;window.scrollTo(0,0)};paint('oracle',0);paint('time',0);
+</script></html>
